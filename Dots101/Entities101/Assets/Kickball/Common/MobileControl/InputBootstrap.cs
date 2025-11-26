@@ -8,6 +8,11 @@ public class InputBootstrap : MonoBehaviour
 {
     [SerializeField] bool enableVirtualInput = true;
 
+    private void Awake()
+    {
+        Application.targetFrameRate = 120;
+    }
+
     private void OnEnable()
     {
         if(enableVirtualInput)

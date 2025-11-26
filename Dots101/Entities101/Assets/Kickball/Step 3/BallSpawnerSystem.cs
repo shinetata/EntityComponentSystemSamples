@@ -16,11 +16,13 @@ namespace Tutorials.Kickball.Step3
     [UpdateBefore(typeof(TransformSystemGroup))]
     public partial struct BallSpawnerSystem : ISystem
     {
+        private EntityQuery ballquery;
         [BurstCompile]
         public void OnCreate(ref SystemState state)
         {
             state.RequireForUpdate<BallSpawner>();
             state.RequireForUpdate<Config>();
+            ballquery = SystemAPI.QueryBuilder().WithAll<Ball>().Build();
         }
 
         [BurstCompile]
@@ -34,6 +36,10 @@ namespace Tutorials.Kickball.Step3
             // }
 
             if (!KickballInputBridge.GetActionDown(KickballAction.SpawnBall))
+            {
+                return;
+            }
+            if (ballquery.CalculateEntityCount() > config.MaxBallCount)
             {
                 return;
             }
