@@ -1,4 +1,5 @@
 using Tutorials.Kickball.Execute;
+using Tutorials.Kickball.Integrated;
 using Tutorials.Kickball.Step1;
 using Tutorials.Kickball.Step2;
 using Tutorials.Kickball.Step3;
@@ -29,7 +30,11 @@ namespace Tutorials.Kickball.Step5
         {
             var config = SystemAPI.GetSingleton<Config>();
 
-            if (!Input.GetKeyDown(KeyCode.Space))
+            // if (!Input.GetKeyDown(KeyCode.Space))
+            // {
+            //     return;
+            // }
+            if (!KickballInputBridge.GetActionDown(KickballAction.KickBall))
             {
                 return;
             }

@@ -1,4 +1,5 @@
 using Tutorials.Kickball.Execute;
+using Tutorials.Kickball.Integrated;
 using Tutorials.Kickball.Step1;
 using Tutorials.Kickball.Step2;
 using Unity.Burst;
@@ -26,8 +27,8 @@ namespace Tutorials.Kickball.Step4
             var config = SystemAPI.GetSingleton<Config>();
             var obstacleQuery = SystemAPI.QueryBuilder().WithAll<LocalTransform, Obstacle>().Build();
 
-            var horizontal = Input.GetAxis("Horizontal");
-            var vertical = Input.GetAxis("Vertical");
+            var horizontal = KickballInputBridge.GetAxis("Horizontal");
+            var vertical = KickballInputBridge.GetAxis("Vertical");
             var input = new float3(horizontal, 0, vertical) * SystemAPI.Time.DeltaTime * config.PlayerSpeed;
 
             // Only move if the user has directional input.

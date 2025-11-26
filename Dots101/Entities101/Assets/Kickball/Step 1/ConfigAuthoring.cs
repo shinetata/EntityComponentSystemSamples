@@ -20,6 +20,7 @@ namespace Tutorials.Kickball.Step1
         public float BallVelocityDecay;
         public float BallKickingRange;
         public float BallKickForce;
+        public int MaxBallCount;
         public GameObject ObstaclePrefab;
         public GameObject PlayerPrefab;
         public GameObject BallPrefab;
@@ -47,7 +48,8 @@ namespace Tutorials.Kickball.Step1
                     // GetEntity() bakes a GameObject prefab into its entity equivalent.
                     ObstaclePrefab = GetEntity(authoring.ObstaclePrefab, TransformUsageFlags.Dynamic),
                     PlayerPrefab = GetEntity(authoring.PlayerPrefab, TransformUsageFlags.Dynamic),
-                    BallPrefab = GetEntity(authoring.BallPrefab, TransformUsageFlags.Dynamic)
+                    BallPrefab = GetEntity(authoring.BallPrefab, TransformUsageFlags.Dynamic),
+                    MaxBallCount = authoring.MaxBallCount
                 });
             }
         }
@@ -69,5 +71,6 @@ namespace Tutorials.Kickball.Step1
         public Entity ObstaclePrefab;
         public Entity PlayerPrefab;
         public Entity BallPrefab;
+        public int MaxBallCount;
     }
 }

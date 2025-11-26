@@ -42,6 +42,7 @@ PlayerSettings:
     height: 1
   m_SplashScreenLogos: []
   m_VirtualRealitySplashScreen: {fileID: 0}
+  expectedBundleIdentifier: 
   integrityHash: 
   m_HolographicTrackingLossScreen: {fileID: 0}
   defaultScreenWidth: 1024
@@ -82,7 +83,9 @@ PlayerSettings:
   androidFullscreenMode: 1
   androidAutoRotationBehavior: 1
   androidUrasMode: 0
+  disableBluetoothAudioUpdate: 0
   androidEnableSensors: 0
+  androidPredictiveBackSupport: 0
   defaultIsNativeResolution: 1
   macRetinaSupport: 1
   runInBackground: 0
@@ -90,6 +93,7 @@ PlayerSettings:
   muteOtherAudioSources: 0
   Prepare IOS For Recording: 0
   Force IOS Speakers When Recording: 0
+  audioSpatialExperience: 0
   deferSystemGesturesMode: 0
   hideHomeButton: 0
   submitAnalytics: 1
@@ -150,6 +154,7 @@ PlayerSettings:
   openHarmonyResizableWindow: 0
   openHarmonyEnableLowLatencyAudio: 0
   openHarmonyFullscreenMode: 1
+  openHarmonyAutoRotationBehavior: 1
   openHarmonyBlitType: 0
   openHarmonyDefaultWindowWidth: 1920
   openHarmonyDefaultWindowHeight: 1080
@@ -213,8 +218,10 @@ PlayerSettings:
   strictShaderVariantMatching: 0
   VertexChannelCompressionMask: 4054
   iPhoneSdkVersion: 988
+  iOSSimulatorArchitecture: 0
   iOSTargetOSVersionString: 13.0
   tvOSSdkVersion: 0
+  tvOSSimulatorArchitecture: 0
   tvOSRequireExtendedGameController: 0
   tvOSTargetOSVersionString: 13.0
   VisionOSSdkVersion: 0
@@ -636,6 +643,106 @@ PlayerSettings:
       m_Height: 36
       m_Kind: 0
       m_SubKind: 
+    - m_Textures: []
+      m_Width: 272
+      m_Height: 272
+      m_Kind: 3
+      m_SubKind: 
+    - m_Textures: []
+      m_Width: 204
+      m_Height: 204
+      m_Kind: 3
+      m_SubKind: 
+    - m_Textures: []
+      m_Width: 136
+      m_Height: 136
+      m_Kind: 3
+      m_SubKind: 
+    - m_Textures: []
+      m_Width: 102
+      m_Height: 102
+      m_Kind: 3
+      m_SubKind: 
+    - m_Textures: []
+      m_Width: 68
+      m_Height: 68
+      m_Kind: 3
+      m_SubKind: 
+    - m_Textures: []
+      m_Width: 51
+      m_Height: 51
+      m_Kind: 3
+      m_SubKind: 
+    - m_Textures: []
+      m_Width: 256
+      m_Height: 256
+      m_Kind: 5
+      m_SubKind: 
+    - m_Textures: []
+      m_Width: 192
+      m_Height: 192
+      m_Kind: 5
+      m_SubKind: 
+    - m_Textures: []
+      m_Width: 128
+      m_Height: 128
+      m_Kind: 5
+      m_SubKind: 
+    - m_Textures: []
+      m_Width: 96
+      m_Height: 96
+      m_Kind: 5
+      m_SubKind: 
+    - m_Textures: []
+      m_Width: 64
+      m_Height: 64
+      m_Kind: 5
+      m_SubKind: 
+    - m_Textures: []
+      m_Width: 48
+      m_Height: 48
+      m_Kind: 5
+      m_SubKind: 
+    - m_Textures: []
+      m_Width: 256
+      m_Height: 256
+      m_Kind: 4
+      m_SubKind: 
+    - m_Textures: []
+      m_Width: 192
+      m_Height: 192
+      m_Kind: 4
+      m_SubKind: 
+    - m_Textures: []
+      m_Width: 128
+      m_Height: 128
+      m_Kind: 4
+      m_SubKind: 
+    - m_Textures: []
+      m_Width: 96
+      m_Height: 96
+      m_Kind: 4
+      m_SubKind: 
+    - m_Textures: []
+      m_Width: 64
+      m_Height: 64
+      m_Kind: 4
+      m_SubKind: 
+    - m_Textures: []
+      m_Width: 48
+      m_Height: 48
+      m_Kind: 4
+      m_SubKind: 
+    - m_Textures: []
+      m_Width: 288
+      m_Height: 288
+      m_Kind: 7
+      m_SubKind: 
+    - m_Textures: []
+      m_Width: 288
+      m_Height: 288
+      m_Kind: 6
+      m_SubKind: 
   m_BuildTargetBatching: []
   m_BuildTargetShaderSettings: []
   m_BuildTargetGraphicsJobs: []
@@ -818,6 +925,7 @@ PlayerSettings:
   switchSocketBufferEfficiency: 4
   switchSocketInitializeEnabled: 1
   switchNetworkInterfaceManagerInitializeEnabled: 1
+  switchDisableHTCSPlayerConnection: 0
   switchUseNewStyleFilepaths: 0
   switchUseLegacyFmodPriorities: 0
   switchUseMicroSleepForYield: 1
@@ -1036,23 +1144,31 @@ PlayerSettings:
   embeddedLinuxEnableGamepadInput: 0
   logStartupTiming: 0
   hmiCpuConfiguration: 
+  customShaderCachePath: 
   openHarmonySplashScreen: {fileID: 0}
   openHarmonySplashScreenScale: 0
   OpenHarmonyTargetArchitectures: 2
   openHarmonyClientID: 
   openHarmonyAppID: 
   openHarmonyDeviceTypes: 7
+  openHarmonyAppIconTypes: 1
   openHarmonySupportWindowModes: 1
   OpenHarmonyBundleVersionCode: 1
   forceOpenHarmonyInternetPermission: 0
   forceOpenHarmonySDCardPermission: 0
   openHarmonyUseLowAccuracyLocation: 0
   openHarmonyPredefinedPermissions: []
+  openHarmonyUseTuanjieLogo: 1
+  openHarmonyLaunchImage: {fileID: 0}
+  openHarmonyLaunchBackgroundColor: {r: 0.13725491, g: 0.12156863, b: 0.1254902, a: 1}
   OpenHarmonyKeystoreName: 
   OpenHarmonyKeyaliasName: 
   OpenHarmonyProfile: 
   OpenHarmonyCertificate: 
+  OpenHarmonyCompatibleSdkVersion: 14
   OpenHarmonyUseCustomKeystore: 0
+  OpenHarmonyUseCustomModuleJsonFive: 0
+  OpenHarmonyUseCustomTuanjiePlayerAbility: 0
   apiCompatibilityLevel: 6
   weixinMiniGameMemorySize: 32
   weixinMiniGameExceptionSupport: 1
@@ -1084,6 +1200,8 @@ PlayerSettings:
   weixinMiniGameInjectStrippedMethodLogger: 0
   weixinMiniGameEnableDotNetWasmExceptionHandling: 1
   weixinMiniGamePreserveEventDelegate: 0
+  activeSubplatform: 1
+  serializedFileTypeTreeMemoryOptimization: 0
   activeInputHandler: 2
   windowsGamepadBackendHint: 0
   cloudProjectId: bd2ea521-ecc8-422c-93f8-d47afe1fa813
@@ -1094,7 +1212,11 @@ PlayerSettings:
   cloudEnabled: 0
   legacyClampBlendShapeWeights: 0
   hmiLoadingImage: {fileID: 0}
+  qnxEGLPriority: 0
+  embeddedLinuxEGLPriority: 0
+  androidEGLPriority: 0
   platformRequiresReadableAssets: 0
   virtualTexturingSupportEnabled: 0
   packClustersForPlayer: 0
   insecureHttpOption: 0
+  useStringInternPool: 0

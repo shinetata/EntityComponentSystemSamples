@@ -18,3 +18,4 @@ EditorBuildSettings:
     DecompressETC: 1
     FreeTypeSfntPng: 1
     LightProbe: 2
+    UseStringInternPool: 2

@@ -1,4 +1,5 @@
 using Tutorials.Kickball.Execute;
+using Tutorials.Kickball.Integrated;
 using Tutorials.Kickball.Step1;
 using Tutorials.Kickball.Step2;
 using Unity.Burst;
@@ -27,7 +28,12 @@ namespace Tutorials.Kickball.Step3
         {
             var config = SystemAPI.GetSingleton<Config>();
 
-            if (!Input.GetKeyDown(KeyCode.Return))
+            // if (!Input.GetKeyDown(KeyCode.Return))
+            // {
+            //     return;
+            // }
+
+            if (!KickballInputBridge.GetActionDown(KickballAction.SpawnBall))
             {
                 return;
             }
