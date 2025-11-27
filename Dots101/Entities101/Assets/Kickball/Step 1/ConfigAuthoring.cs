@@ -1,4 +1,5 @@
 using Unity.Entities;
+using Unity.Mathematics;
 using UnityEngine;
 
 namespace Tutorials.Kickball.Step1
@@ -21,6 +22,8 @@ namespace Tutorials.Kickball.Step1
         public float BallKickingRange;
         public float BallKickForce;
         public int MaxBallCount;
+        public Vector2 FieldMin;
+        public Vector2 FieldMax;
         public GameObject ObstaclePrefab;
         public GameObject PlayerPrefab;
         public GameObject BallPrefab;
@@ -45,6 +48,8 @@ namespace Tutorials.Kickball.Step1
                     BallVelocityDecay = authoring.BallVelocityDecay,
                     BallKickingRangeSQ = authoring.BallKickingRange * authoring.BallKickingRange,
                     BallKickForce = authoring.BallKickForce,
+                    FieldMin = authoring.FieldMin,
+                    FieldMax = authoring.FieldMax,
                     // GetEntity() bakes a GameObject prefab into its entity equivalent.
                     ObstaclePrefab = GetEntity(authoring.ObstaclePrefab, TransformUsageFlags.Dynamic),
                     PlayerPrefab = GetEntity(authoring.PlayerPrefab, TransformUsageFlags.Dynamic),
@@ -72,5 +77,7 @@ namespace Tutorials.Kickball.Step1
         public Entity PlayerPrefab;
         public Entity BallPrefab;
         public int MaxBallCount;
+        public float2 FieldMin;
+        public float2 FieldMax;
     }
 }

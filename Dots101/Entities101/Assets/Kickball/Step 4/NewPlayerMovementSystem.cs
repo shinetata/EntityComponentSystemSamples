@@ -43,7 +43,9 @@ namespace Tutorials.Kickball.Step4
             {
                 Input = input,
                 MinDistSQ = minDist * minDist,
-                ObstacleTransforms = obstacleQuery.ToComponentDataArray<LocalTransform>(state.WorldUpdateAllocator)
+                ObstacleTransforms = obstacleQuery.ToComponentDataArray<LocalTransform>(state.WorldUpdateAllocator),
+                FieldMin = config.FieldMin,
+                FieldMax = config.FieldMax
             };
 
             job.ScheduleParallel();
@@ -58,6 +60,8 @@ namespace Tutorials.Kickball.Step4
         [ReadOnly] public NativeArray<LocalTransform> ObstacleTransforms;
         public float3 Input;
         public float MinDistSQ;
+        public float2 FieldMin;
+        public float2 FieldMax;
 
         public void Execute(ref LocalTransform transform)
         {
@@ -71,6 +75,8 @@ namespace Tutorials.Kickball.Step4
                 }
             }
 
+            newPos.x = math.clamp(newPos.x, FieldMin.x, FieldMax.x);
+            newPos.z = math.clamp(newPos.z, FieldMin.y, FieldMax.y);
             transform.Position = newPos;
         }
     }

@@ -55,14 +55,16 @@ namespace Tutorials.Kickball.Step2
                 {
                     // If the new position intersects the player with a wall, don't move the player.
                     if (math.distancesq(newPos, obstacleTransform.ValueRO.Position) <= minDistSQ)
-                    {
-                        newPos = playerTransform.ValueRO.Position;
-                        break;
-                    }
+                {
+                    newPos = playerTransform.ValueRO.Position;
+                    break;
                 }
-
-                playerTransform.ValueRW.Position = newPos;
             }
+
+            newPos.x = math.clamp(newPos.x, config.FieldMin.x, config.FieldMax.x);
+            newPos.z = math.clamp(newPos.z, config.FieldMin.y, config.FieldMax.y);
+            playerTransform.ValueRW.Position = newPos;
         }
     }
+}
 }

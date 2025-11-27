@@ -69,6 +69,7 @@ namespace Tutorials.Kickball.Step3
                     }
                 }
 
+                ApplyBoundary(ref newPosition, ref velocity.ValueRW.Value, config.FieldMin, config.FieldMax);
                 ballTransform.ValueRW.Position = newPosition;
 
                 // Velocity decay.
@@ -82,6 +83,21 @@ namespace Tutorials.Kickball.Step3
             var obstacleToBallVector = math.normalize((ballPos - obstaclePos).xz);
             velocity.ValueRW.Value = math.reflect(math.normalize(velocity.ValueRO.Value), obstacleToBallVector) * magnitude;
             return ballPos + new float3(velocity.ValueRO.Value.x, 0, velocity.ValueRO.Value.y) * dt;
+        }
+
+        static void ApplyBoundary(ref float3 position, ref float2 velocity, float2 min, float2 max)
+        {
+            if (position.x < min.x || position.x > max.x)
+            {
+                position.x = math.clamp(position.x, min.x, max.x);
+                velocity.x = -velocity.x;
+            }
+
+            if (position.z < min.y || position.z > max.y)
+            {
+                position.z = math.clamp(position.z, min.y, max.y);
+                velocity.y = -velocity.y;
+            }
         }
     }
 }

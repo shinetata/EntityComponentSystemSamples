@@ -52,9 +52,12 @@ namespace Tutorials.Kickball.Step3
                          .WithAll<Player>())
             {
                 var ball = state.EntityManager.Instantiate(config.BallPrefab);
+                var position = transform.ValueRO.Position;
+                position.x = math.clamp(position.x, config.FieldMin.x, config.FieldMax.x);
+                position.z = math.clamp(position.z, config.FieldMin.y, config.FieldMax.y);
                 state.EntityManager.SetComponentData(ball, new LocalTransform
                 {
-                    Position = transform.ValueRO.Position,
+                    Position = position,
                     Rotation = quaternion.identity,
                     Scale = 1
                 });

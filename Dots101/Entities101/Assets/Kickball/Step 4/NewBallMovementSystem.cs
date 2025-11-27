@@ -32,7 +32,9 @@ namespace Tutorials.Kickball.Step4
                 ObstacleTransforms = obstacleQuery.ToComponentDataArray<LocalTransform>(state.WorldUpdateAllocator),
                 DecayFactor = config.BallVelocityDecay * SystemAPI.Time.DeltaTime,
                 DeltaTime = SystemAPI.Time.DeltaTime,
-                MinDistToObstacleSQ = minDist * minDist
+                MinDistToObstacleSQ = minDist * minDist,
+                FieldMin = config.FieldMin,
+                FieldMax = config.FieldMax
             };
             job.ScheduleParallel();
         }
@@ -47,6 +49,8 @@ namespace Tutorials.Kickball.Step4
         public float DecayFactor;
         public float DeltaTime;
         public float MinDistToObstacleSQ;
+        public float2 FieldMin;
+        public float2 FieldMax;
 
         public void Execute(ref LocalTransform transform, ref Velocity velocity, in CarryEnabled carryEnabled)
         {
@@ -73,6 +77,7 @@ namespace Tutorials.Kickball.Step4
                 }
             }
 
+            ApplyBoundary(ref newPosition, ref velocity.Value, FieldMin, FieldMax);
             transform.Position = newPosition;
 
             var newMagnitude = math.max(magnitude - DecayFactor, 0);
@@ -84,6 +89,21 @@ namespace Tutorials.Kickball.Step4
             var obstacleToBallVector = math.normalize((ballPos - obstaclePos).xz);
             velocity.Value = math.reflect(math.normalize(velocity.Value), obstacleToBallVector) * magnitude;
             return ballPos + new float3(velocity.Value.x, 0, velocity.Value.y) * dt;
+        }
+
+        static void ApplyBoundary(ref float3 position, ref float2 velocity, float2 min, float2 max)
+        {
+            if (position.x < min.x || position.x > max.x)
+            {
+                position.x = math.clamp(position.x, min.x, max.x);
+                velocity.x = -velocity.x;
+            }
+
+            if (position.z < min.y || position.z > max.y)
+            {
+                position.z = math.clamp(position.z, min.y, max.y);
+                velocity.y = -velocity.y;
+            }
         }
     }
 }

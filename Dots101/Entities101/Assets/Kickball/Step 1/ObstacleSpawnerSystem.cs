@@ -59,14 +59,18 @@ namespace Tutorials.Kickball.Step1
                     var obstacle = state.EntityManager.Instantiate(config.ObstaclePrefab);
 
                     // Position the new obstacle by setting its LocalTransform component.
+                    var position = new float3
+                    {
+                        x = (column * config.ObstacleGridCellSize) + rand.NextFloat(config.ObstacleOffset),
+                        y = 0,
+                        z = (row * config.ObstacleGridCellSize) + rand.NextFloat(config.ObstacleOffset)
+                    };
+                    position.x = math.clamp(position.x, config.FieldMin.x, config.FieldMax.x);
+                    position.z = math.clamp(position.z, config.FieldMin.y, config.FieldMax.y);
+
                     state.EntityManager.SetComponentData(obstacle, new LocalTransform
                     {
-                        Position = new float3
-                        {
-                            x = (column * config.ObstacleGridCellSize) + rand.NextFloat(config.ObstacleOffset),
-                            y = 0,
-                            z = (row * config.ObstacleGridCellSize) + rand.NextFloat(config.ObstacleOffset)
-                        },
+                        Position = position,
                         Scale = scale,
                         Rotation = quaternion.identity
                     });
