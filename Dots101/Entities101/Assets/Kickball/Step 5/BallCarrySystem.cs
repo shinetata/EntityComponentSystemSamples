@@ -1,4 +1,5 @@
 using Tutorials.Kickball.Execute;
+using Tutorials.Kickball.Integrated;
 using Tutorials.Kickball.Step1;
 using Tutorials.Kickball.Step2;
 using Tutorials.Kickball.Step3;
@@ -38,7 +39,7 @@ namespace Tutorials.Kickball.Step5
                 }
             }
 
-            if (!Input.GetKeyDown(KeyCode.C))
+            if (!KickballInputBridge.GetActionDown(KickballAction.CarryOrDropBall))
             {
                 return;
             }
